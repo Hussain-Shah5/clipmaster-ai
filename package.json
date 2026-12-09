@@ -1,0 +1,34 @@
+{
+  "name": "clipmaster-ai",
+  "version": "0.3.0",
+  "private": true,
+  "description": "ClipMaster AI — zero-budget, browser-first AI video clipping platform (Next.js + Tailwind, free-tier only).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:pages": "npx -y @cloudflare/next-on-pages@1.13.16",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "node tests/run-tests.mjs"
+  },
+  "dependencies": {
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "^14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.12",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "autoprefixer": "10.4.19",
+    "postcss": "8.4.40",
+    "tailwindcss": "3.4.10",
+    "typescript": "5.5.4"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}
