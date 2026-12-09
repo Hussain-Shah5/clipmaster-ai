@@ -1,0 +1,15 @@
+{
+  "title": "Sample: Product launch talk (demo transcript)",
+  "duration": 92,
+  "language": "en",
+  "note": "Demo transcript — no video upload needed. Paste your own transcript in /generate to test other content.",
+  "segments": [
+    { "start": 0, "end": 12, "text": "Welcome everyone. Today I want to show you how to turn one long video into ten short clips in minutes." },
+    { "start": 12, "end": 24, "text": "The biggest mistake creators make is posting the whole video and hoping people watch it. Nobody does that anymore." },
+    { "start": 24, "end": 38, "text": "Here is the secret. Short clips work because the first three seconds decide everything. If you lose the viewer there, the clip is dead." },
+    { "start": 38, "end": 52, "text": "So what do we do? We find the strongest moment, we cut everything around it, and we add captions that people can read without sound." },
+    { "start": 52, "end": 66, "text": "The best part is that it is completely free to start. No expensive software, no editing skills, just your video and a browser." },
+    { "start": 66, "end": 80, "text": "Let me show you three examples that got over one hundred thousand views with this exact method. Number one is the hook." },
+    { "start": 80, "end": 92, "text": "That is unbelievable, right? Start with your clips today and tell me in the comments which moment you would clip first!" }
+  ]
+}
