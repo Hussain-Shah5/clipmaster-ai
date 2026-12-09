@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.vercel/
+.wrangler/
+out/
+.env
+.env.local
+.env*.local
+*.log
+.DS_Store
+dist/
+coverage/
+
+tsconfig.tsbuildinfo
