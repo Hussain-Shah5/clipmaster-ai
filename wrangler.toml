@@ -1,0 +1,9 @@
+# Cloudflare Pages configuration for ClipMaster AI.
+# Used by `wrangler pages deploy` / the GitHub Actions workflow.
+# The build itself is done by @cloudflare/next-on-pages (see DEPLOY.md);
+# this file only names the project and its output directory.
+# No secrets live here — tokens go in GitHub Secrets / Pages dashboard only.
+
+name = "clipmaster-ai"
+compatibility_date = "2026-12-09"
+pages_build_output_dir = ".vercel/output/static"
