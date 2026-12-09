@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Compile inside node_modules/.cache so bare imports (@supabase/supabase-js)
 // resolve from the compiled output. node_modules/ is gitignored.
 const outDir = join(root, "node_modules", ".cache", "cm-lib-test");
-execSync(`npx tsc src/lib/clipping-engine.ts src/lib/validation.ts src/lib/captions.ts src/lib/transcription.ts src/lib/export.ts src/lib/publish.ts src/lib/supabase.ts src/lib/auth.ts src/lib/storage.ts --outDir ${outDir} --module commonjs --target es2020 --moduleResolution node --skipLibCheck`, { cwd: root, stdio: "pipe" });
+execSync(`npx tsc src/lib/clipping-engine.ts src/lib/validation.ts src/lib/captions.ts src/lib/transcription.ts src/lib/export.ts src/lib/publish.ts src/lib/supabase.ts src/lib/auth.ts src/lib/storage.ts src/lib/link-import.ts --outDir ${outDir} --module commonjs --target es2020 --moduleResolution node --skipLibCheck`, { cwd: root, stdio: "pipe" });
 const imp = (name) => import(join(outDir, `${name}.js`));
 const eng = await imp("clipping-engine");
 const val = await imp("validation");
@@ -23,6 +23,7 @@ const exp = await imp("export");
 const pub = await imp("publish");
 const sup = await imp("supabase");
 const auth = await imp("auth");
+const link = await imp("link-import");
 
 const sample = JSON.parse(readFileSync(join(root, "public/sample/sample-transcript.json"), "utf8"));
 
@@ -151,6 +152,22 @@ check("authModeLabel demo mentions local session", /local session/i.test(auth.au
 check("authModeLabel supabase mentions Supabase", /Supabase/.test(auth.authModeLabel("supabase")));
 const demoSignIn = await auth.signInWithEmail("tester@example.com", "secret123");
 check("demo sign-in succeeds without env vars", demoSignIn.ok === true && demoSignIn.mode === "demo" && demoSignIn.user?.email === "tester@example.com");
+
+/* ---- link import (0.3.1: YouTube links must never look imported) ---- */
+console.log("\n[link-import]");
+check("YouTube watch link is platform-blocked", (() => { const c = link.classifyVideoLink("https://www.youtube.com/watch?v=6XrikHXHchs"); return c.kind === "platform-blocked" && c.platform === "YouTube"; })());
+check("youtu.be short link is platform-blocked (the reported case)", (() => { const c = link.classifyVideoLink("https://youtu.be/6XrikHXHchs?si=lDkGGwwQ0y7oIA-L"); return c.kind === "platform-blocked" && c.platform === "YouTube"; })());
+check("YouTube Shorts link is platform-blocked", link.classifyVideoLink("https://www.youtube.com/shorts/abc123").kind === "platform-blocked");
+check("TikTok video link is platform-blocked", (() => { const c = link.classifyVideoLink("https://www.tiktok.com/@user/video/123456789"); return c.kind === "platform-blocked" && c.platform === "TikTok"; })());
+check("Instagram reel link is platform-blocked", (() => { const c = link.classifyVideoLink("https://www.instagram.com/reel/AbC123/"); return c.kind === "platform-blocked" && c.platform === "Instagram"; })());
+check("direct .mp4 link is direct-file", link.classifyVideoLink("https://example.com/video.mp4").kind === "direct-file");
+check("direct .mov link with query is direct-file", link.classifyVideoLink("https://cdn.example.com/clip.mov?token=abc").kind === "direct-file");
+check("plain web page link is other, not direct-file", link.classifyVideoLink("https://example.com/blog/post").kind === "other");
+check("garbage string is other with a reason", (() => { const c = link.classifyVideoLink("not a url"); return c.kind === "other" && c.reason.length > 0; })());
+check("video/* content-type recognised", link.isDirectVideoContentType("video/mp4; charset=utf-8") === true);
+check("text/html content-type is not a video", link.isDirectVideoContentType("text/html") === false);
+check("file name derived from URL keeps .mp4", link.fileNameFromUrl("https://example.com/my-clip.mp4", "video/mp4") === "my-clip.mp4");
+check("file name falls back when URL has no file name", link.fileNameFromUrl("https://example.com/", "video/mp4") === "imported-video.mp4");
 
 console.log(`\n${pass} passed, ${fail} failed.`);
 process.exit(fail ? 1 : 0);
