@@ -1,6 +1,6 @@
 {
   "name": "clipmaster-ai",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "ClipMaster AI — zero-budget, browser-first AI video clipping platform (Next.js + Tailwind, free-tier only).",
   "scripts": {
