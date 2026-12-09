@@ -2,6 +2,19 @@
 
 All notable changes to ClipMaster AI. Format: `## [version] — date — phase`.
 
+## [0.3.1] — 2026-12-09 — Import page: YouTube links no longer silently "work"
+
+### Fixed
+- **YouTube links pretended to import (reported bug).** The old Import page accepted any https URL and showed "Import saved as a draft project" even for a YouTube watch link, although it never fetched a video byte. The user pasted `https://youtu.be/6XrikHXHchs` (MrBeast "Would You Get Buried Alive For $5,000,000?") and the app did nothing useful.
+- New `src/lib/link-import.ts`: `classifyVideoLink()` detects YouTube (`youtube.com`, `youtu.be`, Shorts), TikTok and Instagram watch/share links and classifies them `platform-blocked`. The Import page now shows a clear red/amber message in plain language — the link cannot be clipped directly, ClipMaster never downloads videos from other platforms, YouTube blocks it, unauthorised downloads are not supported — plus the correct steps for the user's own video (YouTube Studio → Content → three dots → Download, then upload the file on the Upload page). Saving the link is now opt-in via "Save this link as a reference only" and the project is labelled "Reference only — no video attached".
+- **Real direct-file import implemented.** A `.mp4` / `.mov` / `.webm` URL is now actually fetched in the browser with real progress and Cancel, its Content-Type checked (must be `video/*`), validated with the existing rules (500 MB warn / 2 GB refuse), registered with `registerSessionFile()`, saved as a project, and the user is taken to AI Clips with the file ready for Export. Fetch failures (CORS, 404, not a video) show the exact error with file upload as the fallback.
+- No YouTube / TikTok / Instagram downloader, yt-dlp, or platform-bypass code was added — by design.
+
+### Verification
+- `npm test`: **87 passed, 0 failed** (was 74; +13 new link-import checks, including the exact reported youtu.be URL).
+- `npx tsc --noEmit`: clean.
+- `npm run build`: pass.
+
 ## [0.3.0] — 2026-12-09 — Phase 11 QA + Phase 12 deploy preparation
 
 ### QA results (all re-run this phase, exact)
